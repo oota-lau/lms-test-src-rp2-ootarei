@@ -3,8 +3,6 @@ package jp.co.sss.lms.ct.f01_login1;
 import static jp.co.sss.lms.ct.util.WebDriverUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-import java.time.Duration;
-
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
@@ -14,8 +12,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
  * 結合テスト ログイン機能①
@@ -42,7 +38,8 @@ public class Case02 {
 	@Order(1)
 	@DisplayName("テスト01 トップページURLでアクセス")
 	void test01() {
-		webDriver.get("http://localhost:8080/lms/");
+
+		goTo("http://localhost:8080/lms/");
 
 		assertEquals("ログイン | LMS", webDriver.getTitle(), "ログイン画面に遷移できていません");
 
@@ -64,9 +61,7 @@ public class Case02 {
 		WebElement button = webDriver.findElement(By.cssSelector("input[type='submit']"));
 		button.click();
 
-		WebDriverWait wait = new WebDriverWait(webDriver, Duration.ofSeconds(10));
-		WebElement errorElement = wait.until(
-				ExpectedConditions.visibilityOfElementLocated(By.cssSelector(".help-inline.error")));
+		visibilityTimeout(By.cssSelector(".help-inline.error"), 5);
 
 		WebElement error = webDriver.findElement(By.cssSelector(".help-inline.error"));
 		assertEquals("* ログインに失敗しました。", error.getText());
