@@ -1,6 +1,7 @@
 package jp.co.sss.lms.ct.f03_report;
 
 import static jp.co.sss.lms.ct.util.WebDriverUtils.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
@@ -9,6 +10,8 @@ import org.junit.jupiter.api.MethodOrderer.OrderAnnotation;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 /**
  * 結合テスト レポート機能
@@ -35,35 +38,93 @@ public class Case07 {
 	@Order(1)
 	@DisplayName("テスト01 トップページURLでアクセス")
 	void test01() {
-		// TODO ここに追加
+
+		goTo("http://localhost:8080/lms/");
+		assertEquals("ログイン | LMS", webDriver.getTitle(), "ログイン画面に遷移できていません");
+		getEvidence(new Object() {
+		});
 	}
 
 	@Test
 	@Order(2)
 	@DisplayName("テスト02 初回ログイン済みの受講生ユーザーでログイン")
 	void test02() {
-		// TODO ここに追加
+
+		WebElement idElement = webDriver.findElement(By.id("loginId"));
+		idElement.sendKeys("StudentAA02");
+
+		WebElement passElement = webDriver.findElement(By.id("password"));
+		passElement.sendKeys("StudentAA02");
+
+		WebElement button = webDriver.findElement(By.cssSelector("input[type='submit']"));
+		button.click();
+
+		visibilityTimeout(By.xpath("//li[text()='コース詳細']"), 5);
+		assertEquals("コース詳細 | LMS", webDriver.getTitle());
+
+		getEvidence(new Object() {
+		});
 	}
 
 	@Test
 	@Order(3)
 	@DisplayName("テスト03 未提出の研修日の「詳細」ボタンを押下しセクション詳細画面に遷移")
 	void test03() {
-		// TODO ここに追加
+
+		visibilityTimeout(By.xpath("//span[text()='未提出']/ancestor::tr//input[@value='詳細']"), 5);
+
+		WebElement detailbutton = webDriver.findElement(
+				By.xpath("//span[text()='未提出']/ancestor::tr//input[@value='詳細']"));
+
+		detailbutton.click();
+
+		visibilityTimeout(By.xpath("//li[text()='セクション詳細']"), 5);
+		assertEquals("セクション詳細 | LMS", webDriver.getTitle());
+
+		getEvidence(new Object() {
+		});
+
 	}
 
 	@Test
 	@Order(4)
 	@DisplayName("テスト04 「提出する」ボタンを押下しレポート登録画面に遷移")
 	void test04() {
-		// TODO ここに追加
+
+		visibilityTimeout(By.cssSelector("input[value='日報【デモ】を提出する']"), 5);
+
+		WebElement submissionbutton = webDriver.findElement(
+				By.cssSelector("input[value='日報【デモ】を提出する']"));
+
+		submissionbutton.click();
+
+		visibilityTimeout(By.xpath("//h2[contains(., '日報【デモ】')]"), 5);
+		assertEquals("レポート登録 | LMS", webDriver.getTitle());
+
+		getEvidence(new Object() {
+		});
+
 	}
 
 	@Test
 	@Order(5)
 	@DisplayName("テスト05 報告内容を入力して「提出する」ボタンを押下し確認ボタン名が更新される")
 	void test05() {
-		// TODO ここに追加
+		WebElement textElement = webDriver.findElement(By.id("content_0"));
+		textElement.sendKeys("テスト入力");
+
+		WebElement submissionElement = webDriver.findElement(By.cssSelector("button.btn-primary[type='submit']"));
+		submissionElement.click();
+
+		visibilityTimeout(By.cssSelector("input[value='提出済み日報【デモ】を確認する']"), 5);
+		WebElement submissionbutton = webDriver.findElement(
+				By.cssSelector("input[value='提出済み日報【デモ】を確認する']"));
+
+		assertEquals("提出済み日報【デモ】を確認する", submissionbutton.getAttribute("value"));
+
+		getEvidence(new Object() {
+		});
+
 	}
 
 }
