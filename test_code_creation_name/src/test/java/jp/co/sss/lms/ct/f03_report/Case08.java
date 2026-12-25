@@ -74,12 +74,12 @@ public class Case08 {
 	@DisplayName("テスト03 提出済の研修日の「詳細」ボタンを押下しセクション詳細画面に遷移")
 	void test03() {
 
-		visibilityTimeout(By.xpath("//span[text()='提出済み']/ancestor::tr//input[@value='詳細']"), 5);
+		List<WebElement> tags = webDriver.findElements(By.tagName("tr"));
+		//二行目指定
+		WebElement tag = tags.get(1);
 
-		WebElement detailbutton = webDriver.findElement(
-				By.xpath("//span[text()='提出済み']/ancestor::tr//input[@value='詳細']"));
-
-		detailbutton.click();
+		WebElement detail = tag.findElement(By.cssSelector("input[value='詳細']"));
+		detail.click();
 
 		visibilityTimeout(By.xpath("//li[text()='セクション詳細']"), 5);
 		assertEquals("セクション詳細 | LMS", webDriver.getTitle());
@@ -93,14 +93,16 @@ public class Case08 {
 	@DisplayName("テスト04 「確認する」ボタンを押下しレポート登録画面に遷移")
 	void test04() {
 
-		visibilityTimeout(By.cssSelector("input[value='提出済み日報【デモ】を確認する']"), 5);
+		visibilityTimeout(By.cssSelector("input[value='提出済み週報【デモ】を確認する']"), 5);
+
+		scrollTo("200");
 
 		WebElement submissionbutton = webDriver.findElement(
-				By.cssSelector("input[value='提出済み日報【デモ】を確認する']"));
+				By.cssSelector("input[value='提出済み週報【デモ】を確認する']"));
 
 		submissionbutton.click();
 
-		visibilityTimeout(By.xpath("//h2[contains(., '日報【デモ】')]"), 5);
+		visibilityTimeout(By.xpath("//h2[contains(., '週報【デモ】')]"), 5);
 		assertEquals("レポート登録 | LMS", webDriver.getTitle());
 
 		getEvidence(new Object() {
@@ -112,9 +114,11 @@ public class Case08 {
 	@DisplayName("テスト05 報告内容を修正して「提出する」ボタンを押下しセクション詳細画面に遷移")
 	void test05() {
 
-		WebElement textElement = webDriver.findElement(By.id("content_0"));
+		WebElement textElement = webDriver.findElement(By.id("content_1"));
 		textElement.clear();
-		textElement.sendKeys("テスト修正文");
+		textElement.sendKeys("テストコード作成演習:修正文");
+
+		scrollTo("document.body.scrollHeight");
 
 		WebElement submissionElement = webDriver.findElement(By.cssSelector("button.btn-primary[type='submit']"));
 		submissionElement.click();
@@ -158,8 +162,8 @@ public class Case08 {
 		List<WebElement> tables = webDriver.findElements(By.cssSelector("table.table-hover"));
 
 		WebElement reportTable = tables.get(tables.size() - 1);
-		WebElement text = reportTable.findElement(By.cssSelector("tr:nth-child(1) td"));
-		assertEquals("テスト修正文", text.getText());
+		WebElement text = reportTable.findElement(By.cssSelector("tr:nth-child(2) td"));
+		assertEquals("テストコード作成演習:修正文", text.getText());
 
 		getEvidence(new Object() {
 		});
